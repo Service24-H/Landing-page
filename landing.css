@@ -1,0 +1,1372 @@
+
+/* ==========================================
+   1. VARIABLES ET REINITIALISATION
+========================================== */
+
+:root {
+  --bleu: #1d4e89;
+  --bleu-fonce: #12325a;
+  --jaune: #f2b705;
+  --clair: #f5f8fc;
+  --texte: #222;
+  --blanc: #fff;
+  --ombre: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background: white;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* ==========================================
+   2. HEADER ET NAVIGATION
+========================================== */
+
+header {
+  background: var(--bleu-fonce);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0,0,0,.15);
+    /* Effet flou */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+header {
+  background: rgba(18, 50, 90, 0.75);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+header {
+    transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+header:hover {
+    background: rgba(18, 50, 90, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.barre {
+  max-width: 1400px;
+  min-height: 85px;
+  margin: auto;
+  padding: 10px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.logo {
+  position: absolute;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.logo img {
+  width: 90px;
+  height: 60px;
+  object-fit: contain;
+}
+
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  display: block;
+  color: white;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all .3s ease;
+}
+
+nav a:hover {
+  border-color: var(--jaune);
+  color: var(--jaune);
+}
+
+nav a.mise-en-avant {
+  color: var(--jaune);
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   3. ACCUEIL / HERO
+========================================== */
+
+.hero {
+  height: 540px;
+  width: 100%;
+  margin-top: 85px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bleu-fonce);
+}
+
+.carousel-images {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: diaporama 18s infinite;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide1 {
+  animation-delay: 0s;
+}
+
+.slide2 {
+  animation-delay: 6s;
+}
+
+.slide3 {
+  animation-delay: 12s;
+}
+
+@keyframes diaporama {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  38% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 30, 58, 0.62);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  max-width: 750px;
+}
+
+.boutons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--jaune);
+  color: var(--bleu-fonce);
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+  border: 2px solid var(--jaune);
+}
+
+.bouton:hover {
+  background: white;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+.bouton.secondaire {
+  
+  color: var(--bleu-fonce);
+  border-color: rgb(245, 225, 43);
+}
+
+.bouton.secondaire:hover {
+  background: white;
+  color: var(--bleu-fonce);
+}
+
+
+/* ==========================================
+   4. SECTIONS GENERALES
+========================================== */
+
+section {
+  padding: 80px 30px;
+  scroll-margin-top: 85px;
+}
+
+.contenu {
+  max-width: 1200px;
+  margin: auto;
+}
+
+section h2 {
+  color: var(--bleu-fonce);
+  font-size: 34px;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 4px;
+  background: var(--jaune);
+  margin: 12px auto 0;
+  border-radius: 5px;
+}
+
+
+/* ==========================================
+   5. PRESENTATION DE L'ECOLE
+========================================== */
+
+#presentation {
+  background: white;
+}
+
+.presentation-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.presentation-texte p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+.presentation-texte strong {
+  color: var(--bleu);
+}
+
+.presentation-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.carte {
+  background: white;
+  border-radius: 14px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--ombre);
+  border-bottom: 4px solid var(--jaune);
+  transition: 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.carte .emoji {
+  display: block;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.carte h3 {
+  color: var(--bleu);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.carte p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+}
+
+
+/* ==========================================
+   6. CLASSES SPECIALISEES
+========================================== */
+
+#classes-specialisees {
+  background: var(--clair);
+  overflow: hidden;
+}
+
+/* INTRODUCTION */
+
+.special-intro {
+  text-align: center;
+  max-width: 950px;
+  margin: 0 auto 35px;
+}
+
+.special-intro h3 {
+  color: var(--bleu);
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.special-intro p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* CINQ CARTES HORIZONTALES */
+
+.special-horizontal {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 5px 30px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bleu) #e5eaf2;
+}
+
+.special-card {
+  flex: 0 0 240px;
+  min-height: 260px;
+  background: white;
+  padding: 25px 20px;
+  border-radius: 18px;
+  text-align: center;
+  border-bottom: 5px solid var(--jaune);
+  box-shadow: var(--ombre);
+  scroll-snap-align: start;
+
+  opacity: 0;
+  animation: apparitionCarte 0.8s ease forwards;
+
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* ANIMATION PROGRESSIVE */
+
+.special-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.special-card:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.special-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.special-card:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+.special-card:nth-child(5) {
+  animation-delay: 0.9s;
+}
+
+@keyframes apparitionCarte {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ICONES */
+
+.special-icon {
+  width: 75px;
+  height: 75px;
+  background: #edf3fb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 18px;
+  transition: transform 0.4s ease;
+}
+
+/* TITRES */
+
+.special-card h3 {
+  color: var(--bleu);
+  font-size: 19px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* TEXTES */
+
+.special-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* EFFET SURVOL */
+
+.special-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 12px 28px rgba(18,50,90,0.16);
+  border-bottom-color: var(--bleu);
+}
+
+.special-card:hover .special-icon {
+  transform: rotate(10deg) scale(1.12);
+}
+
+/* CONCLUSION */
+
+.special-conclusion {
+  margin-top: 30px;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  border-left: 5px solid var(--jaune);
+  text-align: center;
+  line-height: 1.8;
+  box-shadow: var(--ombre);
+}
+
+.special-conclusion p {
+  color: #444;
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.special-conclusion h3 {
+  color: var(--bleu-fonce);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   7. ACTIVITES
+========================================== */
+
+#activites {
+  background: white;
+}
+
+#activites .carte {
+  min-height: 250px;
+}
+
+
+/* ==========================================
+   8. ACTUALITES
+========================================== */
+
+#actualites {
+  background: var(--clair);
+}
+
+#actualites .carte {
+  text-align: left;
+  border-bottom: none;
+  border-top: 4px solid var(--jaune);
+}
+
+.date {
+  display: inline-block;
+  color: var(--bleu);
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+#actualites .carte h3 {
+  font-size: 20px;
+}
+
+
+/* ==========================================
+   9. HORAIRES
+========================================== */
+
+#horaires {
+  background: white;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  text-align: center;
+}
+
+th {
+  background: var(--bleu-fonce);
+  color: white;
+  padding: 18px;
+  font-size: 17px;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+tr:nth-child(even) {
+  background: #f1f5fa;
+}
+
+tr:hover td {
+  background: #e8f0fa;
+}
+
+
+/* ==========================================
+   10. PREINSCRIPTION
+========================================== */
+
+#preinscription {
+  background: var(--clair);
+}
+
+.preinscription-intro {
+  text-align: center;
+  font-size: 17px;
+  margin-bottom: 35px;
+  color: #555;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.document-card {
+  background: white;
+  border-radius: 14px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: var(--ombre);
+  transition: 0.3s;
+  border-bottom: 4px solid var(--jaune);
+}
+
+.document-card:hover {
+  transform: translateY(-8px);
+}
+
+.document-icon {
+  width: 70px;
+  height: 70px;
+  background: #edf3fb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 28px;
+  color: var(--bleu);
+}
+
+.document-card h3 {
+  color: var(--bleu);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.document-card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.preinscription-note {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 20px;
+  margin-top: 30px;
+  border-left: 5px solid var(--jaune);
+  border-radius: 8px;
+  box-shadow: var(--ombre);
+}
+
+.preinscription-note i {
+  color: var(--bleu);
+  font-size: 25px;
+}
+
+.preinscription-note p {
+  line-height: 1.7;
+}
+
+.preinscription-note a {
+  color: var(--bleu);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.preinscription-contact {
+  text-align: center;
+  margin-top: 30px;
+}
+
+
+/* ==========================================
+   11. FAQ
+========================================== */
+
+#faq {
+  background: white;
+}
+
+.faq-intro {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #555;
+  font-size: 17px;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.faq-item {
+  background: var(--clair);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px;
+  color: var(--bleu-fonce);
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary i {
+  color: var(--bleu);
+  transition: transform 0.3s;
+}
+
+.faq-item[open] summary i {
+  transform: rotate(180deg);
+}
+
+.faq-item[open] summary {
+  background: #eaf1fa;
+}
+
+.faq-item p {
+  padding: 15px 20px 20px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.faq-contact {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.faq-contact p {
+  margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   12. FOOTER
+========================================== */
+
+.footer {
+  background: var(--bleu-fonce);
+  color: white;
+  padding: 55px 30px 0;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.footer-container h3 {
+  color: var(--jaune);
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.footer-container p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.footer-container p i {
+  color: var(--jaune);
+  margin-right: 8px;
+}
+
+.footer-container a {
+  color: white;
+  transition: 0.3s;
+}
+
+.footer-container a:hover {
+  color: var(--jaune);
+}
+
+/* CREATEURS */
+
+.footer-creators ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.footer-creators li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer-creators li::before {
+  content: "✓";
+  color: var(--jaune);
+  margin-right: 8px;
+}
+
+/* RESEAUX SOCIAUX */
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  color: var(--bleu-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: var(--jaune);
+  color: var(--bleu-fonce);
+  transform: translateY(-5px);
+}
+
+.footer-email {
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   13. GOOGLE MAPS
+========================================== */
+
+.footer-map {
+  max-width: 1200px;
+  margin: 45px auto 30px;
+}
+
+.footer-map h3 {
+  color: var(--jaune);
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.map-cadre {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 3px solid rgba(255,255,255,0.2);
+}
+
+.map-cadre iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* ==========================================
+   14. FOOTER BOTTOM
+========================================== */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  padding: 22px 10px;
+  margin-top: 25px;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #dce6f3;
+}
+
+
+/* ==========================================
+   15. RESPONSIVE TABLETTE
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .barre {
+    padding: 0 15px;
+  }
+
+  nav ul {
+    gap: 10px;
+  }
+
+  nav ul li a {
+    font-size: 12px;
+  }
+
+  .documents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    gap: 25px;
+  }
+
+}
+
+
+/* ==========================================
+   16. RESPONSIVE TELEPHONE
+========================================== */
+
+@media (max-width: 768px) {
+
+  header {
+    height: auto;
+    min-height: 85px;
+  }
+
+  .barre {
+    flex-direction: column;
+    padding: 8px 10px 12px;
+  }
+
+  .logo img {
+    width: 65px;
+    height: 55px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  nav ul li a {
+    font-size: 12px;
+  }
+
+  .hero {
+    margin-top: 130px;
+    height: 480px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 55px 18px;
+    scroll-margin-top: 140px;
+  }
+
+  section h2 {
+    font-size: 27px;
+  }
+
+  .presentation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .presentation-texte p {
+    font-size: 15px;
+  }
+
+  .presentation-image img {
+    max-height: 350px;
+  }
+
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  /* CLASSES SPECIALISEES */
+
+  .special-intro h3 {
+    font-size: 21px;
+  }
+
+  .special-intro p {
+    font-size: 15px;
+  }
+
+  .special-horizontal {
+    gap: 15px;
+  }
+
+  .special-card {
+    flex-basis: 230px;
+    min-height: 250px;
+  }
+
+  .special-conclusion {
+    padding: 20px;
+  }
+
+  .special-conclusion p {
+    font-size: 15px;
+  }
+
+  .special-conclusion h3 {
+    font-size: 17px;
+  }
+
+  /* PREINSCRIPTION */
+
+  .documents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preinscription-note {
+    align-items: flex-start;
+  }
+
+  /* FAQ */
+
+  .faq-item summary {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  /* FOOTER */
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-map {
+    margin-top: 35px;
+  }
+
+  .map-cadre {
+    height: 250px;
+  }
+
+}
+
+
+/* ==========================================
+   17. PETITS TELEPHONES
+========================================== */
+
+@media (max-width: 400px) {
+
+  .hero-content h1 {
+    font-size: 25px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  nav ul {
+    gap: 9px;
+  }
+
+  nav ul li a {
+    font-size: 11px;
+  }
+
+  section h2 {
+    font-size: 24px;
+  }
+
+  .special-card {
+    flex-basis: 215px;
+  }
+
+}
+
+
+/* ==========================================
+   18. ACCESSIBILITE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .special-card {
+    opacity: 1;
+  }
+
+}
+
+
+    #classes-specialisees {
+      background: #f5f8fc;
+      overflow: hidden;
+    }
+
+    .special-intro {
+      text-align: center;
+      max-width: 950px;
+      margin: 0 auto 35px;
+    }
+
+    .special-intro h3 {
+      color: #1d4e89;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .special-intro p {
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+      color: #444;
+    }
+
+    /* CARTES HORIZONTALES */
+
+    .special-horizontal {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 20px 5px 30px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: #1d4e89 #e5eaf2;
+    }
+
+    .special-card {
+      flex: 0 0 240px;
+      min-height: 260px;
+      background: white;
+      padding: 25px 20px;
+      border-radius: 18px;
+      text-align: center;
+      border-bottom: 5px solid #f2b705;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      scroll-snap-align: start;
+
+      opacity: 0;
+      animation: apparitionCarte 0.8s ease forwards;
+
+      transition: transform 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    /* ANIMATION PROGRESSIVE */
+
+    .special-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .special-card:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .special-card:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .special-card:nth-child(4) {
+      animation-delay: 0.7s;
+    }
+
+    .special-card:nth-child(5) {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes apparitionCarte {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ICONES */
+
+    .special-icon {
+      width: 75px;
+      height: 75px;
+      background: #edf3fb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 18px;
+      transition: transform 0.4s ease;
+    }
+
+    /* TITRES */
+
+    .special-card h3 {
+      color: #1d4e89;
+      font-size: 19px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    /* TEXTES */
+
+    .special-card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* SURVOL */
+
+    .special-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 28px rgba(18,50,90,0.16);
+      border-bottom-color: #1d4e89;
+    }
+
+    .special-card:hover .special-icon {
+      transform: rotate(10deg) scale(1.12);
+    }
+
+    /* CONCLUSION */
+
+    .special-conclusion {
+      margin-top: 30px;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      border-left: 5px solid #f2b705;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .special-conclusion p {
+      color: #444;
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    .special-conclusion h3 {
+      color: #12325a;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+
+      .special-intro h3 {
+        font-size: 21px;
+      }
+
+      .special-intro p {
+        font-size: 15px;
+      }
+
+      .special-horizontal {
+        gap: 15px;
+      }
+
+      .special-card {
+        flex-basis: 230px;
+        min-height: 250px;
+      }
+
+      .special-conclusion {
+        padding: 20px;
+      }
+
+      .special-conclusion h3 {
+        font-size: 17px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .special-card {
+        animation: none;
+        opacity: 1;
+      }
+
+      .special-card,
+      .special-icon {
+        transition: none;
+      }
+    }
+
+ 
