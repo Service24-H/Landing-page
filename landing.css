@@ -1369,4 +1369,465 @@ tr:hover td {
       }
     }
 
+
+/* ==========================================
+   15. RESPONSIVE TABLETTES
+========================================== */
+
+@media screen and (max-width: 1024px) {
+
+  .barre {
+    padding: 10px 15px;
+  }
+
+  nav ul {
+    gap: 12px;
+  }
+
+  nav ul li a {
+    font-size: 13px;
+  }
+
+  .logo img {
+    width: 70px;
+    height: 55px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .presentation-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .documents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .special-card {
+    flex-basis: 220px;
+  }
+
+}
+
+
+/* ==========================================
+   16. RESPONSIVE TABLETTES ET PETITS ECRANS
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+  /* HEADER */
+
+  header {
+    height: auto;
+    position: relative;
+    background: var(--bleu-fonce);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .barre {
+    min-height: auto;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .logo {
+    position: static;
+    transform: none;
+  }
+
+  .logo img {
+    width: 75px;
+    height: 55px;
+    margin: auto;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 15px;
+  }
+
+  nav ul li a {
+    font-size: 13px;
+    padding: 6px 0;
+  }
+
+  /* ACCUEIL */
+
+  .hero {
+    margin-top: 0;
+    height: 450px;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  /* SECTIONS */
+
+  section {
+    padding: 55px 20px;
+    scroll-margin-top: 15px;
+  }
+
+  section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  /* PRESENTATION */
+
+  .presentation-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .presentation-texte p {
+    font-size: 15px;
+  }
+
+  .presentation-image img {
+    max-height: 350px;
+  }
+
+  /* CARTES */
+
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .carte {
+    padding: 22px 15px;
+  }
+
+  /* CLASSES SPECIALISEES */
+
+  .special-intro h3 {
+    font-size: 22px;
+  }
+
+  .special-intro p {
+    font-size: 15px;
+  }
+
+  .special-horizontal {
+    gap: 15px;
+    padding-bottom: 20px;
+  }
+
+  .special-card {
+    flex: 0 0 230px;
+    min-height: 250px;
+  }
+
+  .special-conclusion {
+    padding: 22px;
+  }
+
+  .special-conclusion p {
+    font-size: 15px;
+  }
+
+  .special-conclusion h3 {
+    font-size: 18px;
+  }
+
+  /* PREINSCRIPTION */
+
+  .documents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* HORAIRES */
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 550px;
+  }
+
+  /* FAQ */
+
+  .faq-container {
+    width: 100%;
+  }
+
+  .faq-item summary {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  /* FOOTER */
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-map {
+    margin-top: 30px;
+  }
+
+  .map-cadre {
+    height: 250px;
+  }
+
+}
+
+
+/* ==========================================
+   17. RESPONSIVE TELEPHONES
+========================================== */
+
+@media screen and (max-width: 480px) {
+
+  /* NAVIGATION */
+
+  .barre {
+    padding: 8px;
+  }
+
+  nav ul {
+    gap: 5px 11px;
+  }
+
+  nav ul li a {
+    font-size: 11px;
+  }
+
+  /* ACCUEIL */
+
+  .hero {
+    height: 400px;
+  }
+
+  .hero-content h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .boutons {
+    gap: 10px;
+  }
+
+  .bouton {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  /* SECTIONS */
+
+  section {
+    padding: 45px 15px;
+  }
+
+  section h2 {
+    font-size: 24px;
+  }
+
+  /* PRESENTATION */
+
+  .presentation-texte p {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .presentation-image img {
+    max-height: 280px;
+  }
+
+  /* CARTES */
+
+  .grille {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .carte h3 {
+    font-size: 19px;
+  }
+
+  /* CLASSES SPECIALISEES */
+
+  .special-intro h3 {
+    font-size: 19px;
+  }
+
+  .special-card {
+    flex-basis: 215px;
+    min-height: 240px;
+  }
+
+  .special-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  .special-conclusion {
+    padding: 18px;
+  }
+
+  .special-conclusion h3 {
+    font-size: 16px;
+  }
+
+  /* PREINSCRIPTION */
+
+  .documents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .document-card {
+    padding: 22px 15px;
+  }
+
+  .preinscription-note {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ACTUALITES */
+
+  #actualites .carte {
+    padding: 20px;
+  }
+
+  /* FAQ */
+
+  .faq-item summary {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .faq-item p {
+    font-size: 14px;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    padding: 40px 15px 0;
+  }
+
+  .footer-container h3 {
+    font-size: 19px;
+  }
+
+  .footer-container p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .map-cadre {
+    height: 220px;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+
+}
+
+
+/* ==========================================
+   18. TRES PETITS TELEPHONES
+========================================== */
+
+@media screen and (max-width: 350px) {
+
+  nav ul {
+    gap: 4px 8px;
+  }
+
+  nav ul li a {
+    font-size: 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 23px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  section h2 {
+    font-size: 21px;
+  }
+
+  .special-card {
+    flex-basis: 200px;
+  }
+
+  .bouton {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==========================================
+   19. ACCESSIBILITE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .special-card {
+    opacity: 1;
+  }
+
+}
+
  
